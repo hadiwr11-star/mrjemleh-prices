@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr Jemleh Prices</title>
+<meta name="description" content="Price and stock checker for the Mr Jemleh shop tablets.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF7FA8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prices">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <header>
+    <div class="ttl">
+      <h1>Check price</h1>
+      <div class="store">Mr Jemleh wholesale</div>
+    </div>
+    <span id="updated" class="updated"></span>
+    <button id="gear" class="gear" type="button" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+</div>
+<div id="stale" class="stale" hidden></div>
+
+<main class="wrap">
+  <section class="controls">
+    <form class="find" id="findForm" autocomplete="off">
+      <input id="q" type="search" placeholder="Barcode, item number or name" aria-label="Barcode, item number or name" enterkeyhint="search" autocapitalize="none" spellcheck="false">
+      <button class="btn" type="submit">Find</button>
+    </form>
+    <button class="scan" id="scanBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>
+      <span id="scanLabel">Scan barcode</span>
+    </button>
+    <div id="scanArea" class="scanArea" hidden>
+      <div id="reader"></div>
+      <button id="closeScan" class="closeScan" type="button">Close camera</button>
+    </div>
+    <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+    <div id="photoReader" hidden></div>
+  </section>
+  <section id="out" class="out" aria-live="polite"></section>
+</main>
+
+<div id="lock" class="lock" hidden>
+  <form id="pinForm" class="lockCard" autocomplete="off">
+    <svg class="lockArt" viewBox="0 0 120 90" aria-hidden="true"><path d="M30 18h62a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H30L12 46z" fill="#FFE27A" stroke="#E9B93A" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="46" r="6" fill="#FFF1F5" stroke="#E9B93A" stroke-width="3"/><path d="M24 40C10 26 6 12 18 6" fill="none" stroke="#FF7FA8" stroke-width="3" stroke-linecap="round"/><text x="68" y="56" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="28" fill="#3B2A05">$</text></svg>
+    <h2>Enter the shop PIN</h2>
+    <p id="pinMsg">Ask the owner for the PIN. Each tablet needs it only once.</p>
+    <div class="pinRow">
+      <input id="pinIn" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="PIN" aria-label="Shop PIN">
+      <button id="pinShow" type="button" class="btn small" aria-pressed="false">Show</button>
+    </div>
+    <button class="primary wide" id="pinGo" type="submit">Unlock</button>
+  </form>
+</div>
+
+<dialog id="settings" class="settings">
+  <form method="dialog" class="dlg">
+    <h2>Settings</h2>
+    <label class="switch"><input type="checkbox" id="optStock"><span>Show stock quantity</span></label>
+    <label class="switch"><input type="checkbox" id="optBeep"><span>Beep when a barcode is scanned</span></label>
+    <div class="info" id="info"></div>
+    <div class="dlgBtns">
+      <button type="button" class="btn" id="refreshBtn">Refresh prices now</button>
+      <button type="button" class="btn danger" id="lockBtn">Lock this tablet</button>
+    </div>
+    <button class="primary wide" value="close">Close</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="vendor/html5-qrcode.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
